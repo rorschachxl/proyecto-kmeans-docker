@@ -1,0 +1,26 @@
+
+services:
+  # Servicio 1: El Backend
+  backend:
+    build: ./backend
+    container_name: kmeans_backend_container
+    ports:
+      - "8000:8000"  # Opcional: Para probar la API desde fuera
+    networks:
+      - kmeans-net
+
+  # Servicio 2: El Frontend
+  frontend:
+    build: ./frontend
+    container_name: kmeans_frontend_container
+    ports:
+      - "8501:8501"  # Puerto donde verás la app
+    depends_on:
+      - backend      # Espera a que el backend inicie
+    networks:
+      - kmeans-net
+
+# Red interna para que se hablen entre ellos
+networks:
+  kmeans-net:
+    driver: bridge
